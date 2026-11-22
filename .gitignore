@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# GameScape local media
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+previews/*
+!previews/.gitkeep
+
+# Large video files should stay local
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a1a">
+  <title>GameScape · 风景镜头工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">G<span>·</span></span><span>GameScape</span></div>
+    <span class="top-status"><span class="live-dot"></span>本机工作台 <span class="status-divider">/</span> 风景镜头</span>
+  </header>
+  <main class="workspace">
+    <section class="stage" aria-label="镜头预览">
+      <div class="section-heading">
+        <div><p class="eyebrow">PREVIEW / 预览</p><h1>镜头工作台</h1></div>
+        <span id="stage-tag" class="stage-tag">等待素材</span>
+      </div>
+      <div class="player-frame">
+        <video id="player" controls playsinline preload="metadata" hidden></video>
+        <div id="empty-player" class="empty-player">
+          <span class="empty-symbol">◫</span>
+          <strong>画面，从这里开始。</strong>
+          <span>选择一段录像，自动寻找值得留下的镜头。</span>
+        </div>
+      </div>
+      <div class="player-meta">
+        <div><span class="field-label">正在预览</span><strong id="playing-name">尚未选择视频</strong></div>
+        <div id="playing-detail" class="playing-detail">游戏风景 · 本地处理</div>
+      </div>
+      <div class="results-heading">
+        <div><p class="eyebrow">SELECTS / 候选镜头</p><h2>精选片段 <span id="result-count">0</span></h2></div>
+        <span id="results-hint">完成分析后在这里查看和下载</span>
+      </div>
+      <div id="results" class="results" aria-live="polite">
+        <div class="results-empty">还没有候选镜头。先选择视频开始分析。</div>
+      </div>
+      <section class="assembly" aria-label="合成成片">
+        <div class="assembly-heading">
+          <div><p class="eyebrow">CUT / 成片</p><h2>组合你的镜头</h2></div>
+          <label class="select-all"><input id="select-all" type="checkbox" disabled> 全选</label>
+        </div>
+        <p class="assembly-note">勾选想保留的片段，用箭头调整播放顺序。</p>
+        <div class="assembly-actions">
+          <span id="selected-count">已选 0 个片段</span>
+          <button id="export-button" class="export-button" type="button" disabled>合成视频 <span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="export-status" class="export-status" role="status" aria-live="polite"></p>
+        <div id="export-result" class="export-result" hidden>
+          <strong>成片已经准备好了</strong>
+          <div>
+            <button id="preview-export" type="button">预览成片</button>
+            <a id="download-export" download="GameScape-成片.mp4">下载成片 ↓</a>
+          </div>
+        </div>
+      </section>
+    </section>
+    <aside class="controls" aria-label="分析控制">
+      <div class="controls-title"><span class="eyebrow">NEW SESSION / 新任务</span><span class="controls-number">01</span></div>
+      <h2>找到那些<br>值得停留的画面。</h2>
+      <p class="controls-subtitle">上传你的游戏录像，GameScape 会自动挑出候选风景片段。</p>
+      <div class="form-block">
+        <label for="video-select" class="field-label">素材视频</label>
+        <select id="video-select" aria-label="从本地素材中选择视频">
+          <option value="">正在读取素材...</option>
+        </select>
+        <button id="upload-button" class="upload-button" type="button"><span aria-hidden="true">＋</span> 从电脑添加视频</button>
+        <input id="file-input" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,.mp4,.mov,.mkv,.avi,.webm" hidden>
+        <p id="video-info" class="field-note">视频只在这台电脑上处理</p>
+      </div>
+      <div class="form-block count-block">
+        <label for="clip-count" class="field-label">候选数量 <output id="count-value" for="clip-count">5</output></label>
+        <input id="clip-count" type="range" min="1" max="12" value="5">
+        <div class="range-labels"><span>1 个</span><span>12 个</span></div>
+      </div>
+      <button id="analyze-button" class="primary-button" type="button" disabled>开始寻找镜头 <span aria-hidden="true">↗</span></button>
+      <div id="job-status" class="job-status" role="status" aria-live="polite">
+        <span class="status-indicator"></span>
+        <span id="job-message">选择视频后即可开始</span>
+      </div>
+      <div class="aside-bottom">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <p>画面亮度、色彩、清晰度与稳定性会参与候选排序。最终是否好看，还得由你拍板。</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
